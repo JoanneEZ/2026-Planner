@@ -1,0 +1,159 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    background: url(pinkbackground.png);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding-bottom: 5rem;
+}
+header{
+    color: palevioletred;
+    font-size: 2.5rem;
+    font-family: cursive;
+    font-style: italic;
+    font-weight: 800;
+    text-align: center;
+    -webkit-text-stroke: 1px #c50b65;
+}
+
+.goals-flex{
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-left: 10rem;
+}
+.goals{
+    flex: 1;
+    max-width: 45%;
+}
+
+h4{
+    font-family: "Caveat", cursive;
+    font-size: 1.3rem;
+    background-color: #ed89b994;
+    width: 50%;
+    text-align: center;
+    color: #c50b65;
+    font-weight: 800;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+@media (forced-colors: active) {
+  input[type="checkbox"] {
+    forced-color-adjust: none;
+  }
+}
+input[type="checkbox"]{
+    accent-color: hotpink;
+    margin-right: 1rem;
+}
+
+label{
+    font-family: "Caveat", cursive;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #730a3d;
+}
+
+@media (max-width: 1024px) {
+
+  header {
+    font-size: 2.2rem;
+  }
+
+  .goals-flex {
+    margin-left: 4rem;
+    gap: 1.5rem;
+  }
+
+  .goals {
+    max-width: 48%;
+  }
+
+  h4 {
+    width: 70%;
+    font-size: 1.25rem;
+  }
+
+  label {
+    font-size: 1.1rem;
+  }
+}
+
+/* ========================= */
+/* TABLETS (max-width: 768px) */
+/* ========================= */
+@media (max-width: 768px) {
+
+  header {
+    font-size: 2rem;
+  }
+
+  .goals-flex {
+    flex-direction: column;
+    margin-left: 0;
+    align-items: center;
+  }
+
+  .goals {
+    max-width: 85%;
+  }
+
+  h4 {
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  label {
+    display: block;
+    font-size: 1.15rem;
+    margin-bottom: 0.6rem;
+  }
+}
+
+/* ========================= */
+/* MOBILE (max-width: 480px) */
+/* ========================= */
+@media (max-width: 480px) {
+
+  body {
+    padding-bottom: 3rem;
+  }
+
+  header {
+    font-size: 1.7rem;
+    line-height: 1.3;
+  }
+
+  header span {
+    font-size: 1.2rem;
+  }
+
+  .goals {
+    max-width: 92%;
+  }
+
+  h4 {
+    width: 100%;
+    font-size: 1.15rem;
+    padding: 0.3rem 0;
+  }
+
+  label {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  input[type="checkbox"] {
+    margin-right: 0.6rem;
+    transform: scale(1.1);
+  }
+}

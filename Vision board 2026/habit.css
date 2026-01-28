@@ -1,0 +1,584 @@
+/* ================= GLOBAL ================= */
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #e1a1b6;
+  color: #333;
+}
+
+/* ================= HEADER / TIMELINE ================= */
+.tracker-header {
+  margin-bottom: 20px;
+}
+
+.timeline {
+  background: #b24777;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+}
+.month-toggle{
+  display: flex;
+  justify-content: space-between;
+  width: 20%;
+  cursor: pointer;
+}
+.month-nav{
+  border: none;
+  background-color: #b24777;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.timeline-label {
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.nav{
+  display: flex;
+  gap: 3rem;
+  margin-top: 1rem;
+}
+.nav a{
+  text-decoration: none;
+  color: white;
+  /* font-weight: bold; */
+  font-size: 12px;
+  background: #b24777;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 15px;
+}
+
+.nav a:hover{
+  background-color: #550321;
+}
+/* ================= SECTION TITLES ================= */
+.section-title {
+  margin: 12px 0;
+  background: #b24777;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 15px;
+  color: white;
+}
+
+/* ================= HABIT TABLE ================= */
+.habit-section {
+  background: #ed91b0;
+  padding: 12px;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  font-size: 25px;
+}
+
+.habit-table-wrapper {
+  padding-bottom: 1rem;
+  overflow-x: auto;
+  
+}
+.habit-table-wrapper::-webkit-scrollbar-thumb {
+  background: rgb(144, 7, 75);
+  border-radius: 10px;
+  
+}
+.habit-table-wrapper::-webkit-scrollbar{
+  background: pink;
+  border-radius: 10px;
+  
+}
+.habit-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+}
+
+/* Header rows */
+.habit-table thead th {
+  background: #f66b9e;
+  border: 1px solid #ba1f46;
+  padding: 4px;
+  text-align: center;
+  font-weight: 600;
+  color: white;
+}
+
+/* Habit column */
+.habit-col {
+  min-width: 180px;
+  text-align: left;
+  padding-left: 8px;
+}
+td.habit-col{
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+/* Progress columns */
+.progress-col {
+  min-width: 70px;
+}
+
+/* Body cells */
+.habit-table tbody td {
+  border: 1px solid #b3154a;
+  height: 22px;
+  text-align: center;
+}
+
+/* Checkbox look */
+.habit-table tbody td input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  accent-color: #c98da2;
+}
+
+/* Habit name input */
+.habit-name-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  padding-left: 6px;
+}
+
+.habit-name-input:focus {
+  outline: none;
+}
+
+/* ================= ADD HABIT ================= */
+.add-habit-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.add-habit-row input {
+  flex: 1;
+  padding: 6px;
+  border-radius: 4px;
+  border: 1px solid #c36c82;
+  display: block;
+  font-size: 13px;
+  color: black;
+}
+
+.add-habit-row button {
+  padding: 6px 14px;
+  background: #a93d63;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.add-habit-row button:hover {
+  background: #b3778f;
+}
+
+/* ================= COMPLETION SECTION ================= */
+.completion-section {
+  margin-top: 10px;
+  background: #fbcddc;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.completion-header {
+  border-radius: 8px;
+  color: white;
+  
+}
+.completed-label{
+  background: #a93d63;
+  width: 100%;
+  padding: 3px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.completion-grid{
+  height: auto; /* adjust as needed */
+  /* align-items: stretch; */
+  display: grid;
+  grid-template-columns: 160px 1fr 200px;
+  gap: 2.5rem;
+  align-items: flex-start;
+  border: 1px solid #a93d63;
+}
+
+.completed-summary {
+  background: #c17184;
+  width: 125%;
+  height: 100%;
+  /* padding: 5px 0.5rem; */
+  text-align: center;
+}
+
+.completed-summary h4 {
+  font-size: 0.85rem;
+  color: white;
+  /* margin-bottom: 0.1rem; */
+  margin-top: -2px;
+  background:#b24777;
+}
+
+.completed-value {
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  margin-top: 2rem;
+  color: white;
+}
+
+.weekly-label {
+  font-size: 0.75rem;
+  color: white;
+  margin-top: 2.8rem;
+  border-top: 1px solid rgb(193, 35, 62);
+  width: 100%;
+  padding-top: 3px;
+}
+
+.weekly-columns{
+  display: flex;
+  /* gap: 0.5rem; */
+  /* align-items: flex-end; */
+}
+.week-column{
+  border-left:1px dotted #6b0737;
+  display: flex;
+  height: 150px;
+  /* padding-left: 12px; */
+  flex-direction: column;
+  align-items: center;
+  min-width: 60px;
+  gap: 10px;
+}
+/* Daily bars */
+.daily-completion-bars {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  height: 90px;
+  margin-top: 0.8rem;
+  margin-bottom: 10px;
+  /* margin-top: 8px; */
+}
+.day-bar {
+  width: 10px;
+  height: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  justify-content: flex-end;
+}
+.bar {
+  width: 100%;
+  height: 80px;
+  overflow: hidden;
+  position: relative;
+  background: #bc607d;
+  transition: height 0.3s ease;
+  border-radius: 6px;
+}
+.bar::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height:  var(--fill, 0%);
+  background: #e3a6b4; /* inspo pink */
+  transition: height 0.3s ease;
+}  
+
+.bar-value {
+  font-size: 11px;
+  margin-top: 6px;
+  color: #550321;
+  line-height: 1;
+  text-align: center;
+} 
+
+/* Weekly progress label */
+.week-progress {
+  display: flex;
+  padding-left: 5px;
+  margin-top: -1.5px;
+  /* gap: 5px; */
+  width: 100%;
+  text-align: center;
+  border-top:1px solid  #a93d63;
+}
+
+
+.week-bar {
+  width: 100%;
+  height: 27px;
+  background: #eee;
+  overflow: hidden;
+}
+.week-fill {
+  height: 100%;
+  width: 0%;
+  background: #c17184 !important; /* inspo pink */
+  transition: width 0.3s ease;
+}
+.week-value {
+  text-align: center;
+  font-size: 11px;
+  color: #6b0737;
+  padding-right: 8px;
+  border-right:1px solid #6b0737;
+  height: 105%;
+}
+
+.remove-habit{
+  background: none;
+  border: none;
+  color: #6b0737;
+  font-weight: bold;
+  /* margin-left: 6rem; */
+}
+/* habits */
+.top-habits-box{
+  background: #c36c82;
+  margin-right: 8rem;
+  width: 100%;
+  height: 100%;
+  border-left: 1px solid #a93d63;
+  overflow-y: auto;
+}
+.top-habits-box h4 {
+  margin-top: -1px;
+  padding: 5px;
+  font-size: 14px;
+  color: white;
+  background: #a93d63;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.top-habits-list {
+  list-style: none;
+  font-size: 14px;
+}
+
+.top-habits-list li {
+  max-width: 100%;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+  margin-bottom: 6px;
+  color: white;
+  text-align: center;
+  padding-right: 2.5rem;
+  /* margin-left: 48px; */
+}
+
+
+@media (max-width: 1024px) {
+  .completion-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .completed-summary,
+  .completion-bars,
+  .top-habits-box {
+    width: 100%;
+  }
+
+  .completed-summary {
+    order: 1;
+  }
+
+  .completion-bars {
+    order: 2;
+    display: flex;
+    justify-content: center;
+  }
+
+  .top-habits-box {
+    order: 3;
+    margin-right: 0;
+    border-left: none;
+    border-top: 1px solid #a93d63;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Header */
+  .nav {
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* Habit section */
+  .habit-section {
+    font-size: 18px;
+  }
+
+  .habit-table {
+    font-size: 11px;
+  }
+
+  /* Completion section stacks */
+  .completion-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .completed-summary,
+  .top-habits-box {
+    width: 100%;
+    margin: 0;
+  }
+ 
+  .completion-bars{
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .top-habits-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .top-habits-list li {
+    margin-left:0;          /* override desktop */
+    text-align:center;
+    padding-right:4rem;
+    width:100%;
+  }
+
+  .weekly-columns {
+    overflow-x: auto;
+    /* padding-bottom: 1px; */
+    border-bottom: 1px solid #a93d63;
+  }
+
+  .week-column {
+    min-width: 70px;
+  }
+}
+
+
+@media (max-width: 480px) {
+  body {
+    padding: 8px;
+  }
+
+  /* Timeline */
+  .timeline {
+    font-size: 12px;
+    text-align: center;
+  }
+
+  /* Section titles */
+  .section-title {
+    font-size: 13px;
+    text-align: center;
+  }
+
+  /* Habit table */
+  .habit-col {
+    min-width: 120px;
+  }
+
+  .habit-table-wrapper {
+    overflow-x: scroll;
+  }
+
+  /* Add habit */
+  .add-habit-row {
+    flex-direction: column;
+  }
+
+  .add-habit-row button {
+    width: 100%;
+  }
+
+  /* Completion bars */
+  .daily-completion-bars {
+    gap: 10px;
+  }
+
+  .completion-bars{
+    display: flex;
+    justify-content: center;
+  }
+
+  .day-bar {
+    width: 8px;
+  }
+
+  .bar-value {
+    font-size: 10px;
+  }
+  /* Mood tracker */
+  .mood-layout {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .mood-labels {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .mood-row {
+    grid-template-columns: repeat(31, 20px);
+    overflow-x: auto;
+  }
+
+  .mood-cell {
+    width: 100%;
+  }
+
+  .mood-averages {
+    flex-direction: row;
+    justify-content: space-between;
+    border-left: none;
+    border-top: 1px solid #b3154a;
+    padding-top: 6px;
+  }
+}
+
+
+@media (max-width: 380px) {
+  .timeline-month {
+    display: block;
+    margin-top: 4px;
+  }
+
+  .habit-section {
+    font-size: 16px;
+  }
+  
+  .avg-label {
+    font-size: 0.7rem;
+  }
+
+  .avg-value {
+    font-size: 0.9rem;
+  }
+}
