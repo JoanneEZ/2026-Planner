@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Monthly Habit Tracker</title>
+    <link rel="stylesheet" href="habit.css" />
+  </head>
+  <body>
+    <!-- ================= HEADER / TIMELINE ================= -->
+    <header class="tracker-header">
+      <div class="timeline">
+        <div class="month-line">
+          <span class="timeline-label">TIMELINE :</span>
+          <span class="timeline-month">Jan/1/2024 – Jan/31/2024</span>
+        </div>
+        <div class="month-toggle">
+          <button class="month-nav prev">‹</button>
+          <span class="timeline-month"></span>
+          <button class="month-nav next">›</button>
+        </div> 
+      </div>
+      <div class="nav">
+        <a href="landingpage.html">Year Tracker </a>
+        <a href="index.html"> Home</a>
+      </div>
+    </header>
+
+    <!-- ================= DAILY HABITS TABLE ================= -->
+    <section class="habit-section">
+      <h2 class="section-title">Daily habits</h2>
+
+      <div class="habit-table-wrapper">
+        <table class="habit-table">
+          <!-- ===== TABLE HEAD ===== -->
+          <thead>
+            <!-- Week row -->
+            <tr class="week-row">
+              <th rowspan="2" class="habit-col">Habits</th>
+
+              <th colspan="7">Week 1</th>
+              <th colspan="7">Week 2</th>
+              <th colspan="7">Week 3</th>
+              <th colspan="7">Week 4</th>
+              <th colspan="3">Week 5</th>
+
+              <th rowspan="2" class="progress-col">Total</th>
+              <th rowspan="2" class="progress-col">Streak</th>
+              <th rowspan="2" class="progress-col">Progress</th>
+            </tr>
+
+            <!-- Day numbers -->
+            <tr class="day-row">
+              <!-- 1 – 31 -->
+              <th>1</th>
+              <th>2</th>
+              <th>3</th>
+              <th>4</th>
+              <th>5</th>
+              <th>6</th>
+              <th>7</th>
+              <th>8</th>
+              <th>9</th>
+              <th>10</th>
+              <th>11</th>
+              <th>12</th>
+              <th>13</th>
+              <th>14</th>
+              <th>15</th>
+              <th>16</th>
+              <th>17</th>
+              <th>18</th>
+              <th>19</th>
+              <th>20</th>
+              <th>21</th>
+              <th>22</th>
+              <th>23</th>
+              <th>24</th>
+              <th>25</th>
+              <th>26</th>
+              <th>27</th>
+              <th>28</th>
+              <th>29</th>
+              <th>30</th>
+              <th>31</th>
+            </tr>
+          </thead>
+
+          <!-- ===== TABLE BODY (EMPTY – USER ADDS HABITS) ===== -->
+          <tbody id="habitTableBody">
+            <!-- JS will insert habit rows here -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ===== ADD HABIT AREA ===== -->
+      <div class="add-habit-row">
+        <input type="text" placeholder="Add new habit..." />
+        <button>Add</button>
+      </div>
+    </section>
+
+    <!-- ================= COMPLETION SUMMARY ================= -->
+    <section class="completion-section">
+      <div class="completion-grid">
+        <!-- LEFT: COMPLETED SUMMARY -->
+        <div class="completed-summary">
+          <div class="completion-header">
+            <div class="completed-label">Completed</div>
+            <div class="completed-value">0 out of 0</div>
+            <div class="weekly-label">Weekly progress</div>
+          </div>
+        </div>
+
+        <!-- CENTER: DAILY + WEEKLY PROGRESS -->
+        <div class="completion-bars">
+          <div class="weekly-columns">
+            <!-- WEEK 1 -->
+            <div class="week-column" data-week="0">
+              <div class="daily-completion-bars">
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+              </div>
+
+              <div class="week-progress">
+                <span class="week-value">0%</span>
+                <div class="week-bar"><div class="week-fill"></div></div>
+              </div>
+            </div>
+
+            <!-- WEEK 2 -->
+            <div class="week-column" data-week="1">
+              <div class="daily-completion-bars">
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+              </div>
+
+              <div class="week-progress">
+                <span class="week-value">0%</span>
+                <div class="week-bar"><div class="week-fill"></div></div>
+              </div>
+            </div>
+
+            <!-- WEEK 3 -->
+            <div class="week-column" data-week="2">
+              <div class="daily-completion-bars">
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+              </div>
+
+              <div class="week-progress">
+                <span class="week-value">0%</span>
+                <div class="week-bar"><div class="week-fill"></div></div>
+              </div>
+            </div>
+
+            <!-- WEEK 4 -->
+            <div class="week-column" data-week="3">
+              <div class="daily-completion-bars">
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+              </div>
+
+              <div class="week-progress">
+                <span class="week-value">0%</span>
+                <div class="week-bar"><div class="week-fill"></div></div>
+              </div>
+            </div>
+
+            <!-- WEEK 5 -->
+            <div class="week-column" data-week="4">
+              <div class="daily-completion-bars">
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+                <div class="day-bar">
+                  <div class="bar"></div>
+                  <span class="bar-value">0</span>
+                </div>
+              </div>
+
+              <div class="week-progress">
+                <span class="week-value">0%</span>
+                <div class="week-bar"><div class="week-fill"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: TOP 3 HABITS -->
+        <div class="top-habits-box">
+          <h4>Top 3 Habits</h4>
+          <ul class="top-habits-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <script src="habit.js"></script>
+  </body>
+</html>
